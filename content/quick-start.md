@@ -16,17 +16,17 @@ GPX/PDF generation. Node.js (>=16) or a similar runtime is sufficient for the ex
 
 - Node.js + npm (for `npx ajv`) or an equivalent JSON Schema validator.
 - The published schema: `/schemas/orb.schema.json` (resolver-friendly).
-- A copy of the demo ORB file: `/demos/demo.orb.yaml`.
+- A copy of the demo ORB file: `/demos/demo.orb.json` (JSON is the canonical interchange format; YAML views may be generated from JSON tooling when needed).
 
 ## Step 1 — Download the demo
 
 Copy the demo file into your working directory to use as a template or to run validation.
 
 ```bash
-cp public/demos/demo.orb.yaml ./demo.orb.yaml
+cp public/demos/demo.orb.json ./demo.orb.json
 ```
 
-(If you are browsing the site directly, use the `/demos/demo.orb.yaml` link to download.)
+(If you are browsing the site directly, use the `/demos/demo.orb.json` link to download.)
 
 ## Step 2 — Validate the file
 
@@ -36,7 +36,7 @@ includes a stable `$id` so validators can resolve references.
 ```bash
 npx ajv validate \
   -s https://openroadbook.com/schemas/orb.schema.json \
-  -d demo.orb.yaml --spec=draft2020
+  -d demo.orb.json --spec=draft2020
 ```
 
 A passing run returns with exit code 0. Fix reported errors (types, ranges, missing required
@@ -46,19 +46,26 @@ fields, or unknown symbol IDs) before exporting or sharing the file.
 
 Update metadata or an entry. Example: set the document title and change an entry note.
 
-```yaml
-meta:
-  id: "my-event-2025"
-  title: "My Local Rally — SS1"
-
-entries:
-  - km: 0.00
-    tulip: start
-    notes: "Start here"
-  - km: 2.35
-    tulip: turn_left
-    cap: 270
-    notes: "Caution: loose gravel"
+```json
+{
+  "meta": {
+    "id": "my-event-2025",
+    "title": "My Local Rally — SS1"
+  },
+  "entries": [
+    {
+      "km": 0,
+      "tulip": "start",
+      "notes": "Start here"
+    },
+    {
+      "km": 2.35,
+      "tulip": "turn_left",
+      "cap": 270,
+      "notes": "Caution: loose gravel"
+    }
+  ]
+}
 ```
 
 Save and re-run the validator to ensure the edits remain conformant.
@@ -72,14 +79,14 @@ commands depend on the tooling you adopt; the following are examples for common 
 
 ```bash
 # example using a reference exporter script
-node tools/export-gpx.js demo.orb.yaml -o demo.gpx
+node tools/export-gpx.js demo.orb.json -o demo.gpx
 ```
 
 ### PDF (print layout)
 
 ```bash
 # example using a renderer script
-node tools/render-pdf.js demo.orb.yaml -o demo.pdf
+node tools/render-pdf.js demo.orb.json -o demo.pdf
 ```
 
 If you don't have reference tools locally, the repository's `tools/` folder documents

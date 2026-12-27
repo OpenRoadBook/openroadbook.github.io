@@ -34,7 +34,7 @@ principles:
       url: "/format/#symbol-registry"
       style: "btn btn--ghost"
   - title: "Validation & tooling"
-    body: "CLI tooling validates YAML, exports GPX, and renders printable layouts. The next wave adds scrutineering automation, conversion pipelines, and digital navigation sync."
+    body: "CLI tooling validates JSON (and may emit YAML for convenience), exports GPX, and renders printable layouts. The next wave adds scrutineering automation, conversion pipelines, and digital navigation sync."
     cta:
       text: "Validation guidance"
       url: "/spec/#validation"
@@ -78,7 +78,7 @@ assets:
   - title: "Ship validation"
     body: "Expand JSON Schema coverage, wire it into CI, and block releases until entries, CAPs, hazards, and partner data validate."
   - title: "Build converters"
-    body: "Extend CORBS-style tools that turn OpenRoadBook YAML into FIA-style PDFs, GPX/KML exports, and digital dashboards."
+    body: "Extend CORBS-style tools that turn OpenRoadBook JSON into FIA-style PDFs, GPX/KML exports, and digital dashboards (and still provide optional YAML views when users need them)."
   - title: "Document examples"
     body: "Publish sample roadbooks, rendered outputs, and quick-start guides so new organizers adopt the schema with confidence."
   - title: "Coordinate stewardship"

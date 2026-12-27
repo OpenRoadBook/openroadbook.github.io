@@ -1,7 +1,7 @@
 {{/* Usage: {{< cards ref="assets" class="cards" >}} */}}
 {{ $key := .Get "ref" }}
 {{ if not $key }}
-  {{ errorf "cards shortcode requires a 'ref' key referencing data/cards.yaml (e.g. ref=\"assets\")" }}
+  {{ errorf "cards shortcode requires a 'ref' key referencing data/cards entries (e.g. ref=\"assets\")" }}
 {{ end }}
 
 {{ $cls := .Get "class" | default "cards" }}
@@ -10,7 +10,7 @@
 {{ if not $data }}
   <div class="{{ $cls }} cards--empty">No cards found for '{{ $key }}' in data/cards/</div>
 {{ else }}
-  {{/* If the YAML file is namespaced (e.g. audience: [ ... ]) Hugo returns a map with that key. Normalize to the slice. */}}
+  {{/* If the data file is namespaced (e.g. audience: [ ... ]) Hugo returns a map with that key. Normalize to the slice. */}}
   {{ $cards := slice }}
   {{ $maybe := index $data $key }}
   {{ if $maybe }}

@@ -15,7 +15,7 @@ principles:
       style: "btn btn--ghost"
   - title: Validation & tooling
     body: |
-      CLI tooling validates YAML, exports GPX, and renders printable layouts. The next wave adds scrutineering automation, conversion pipelines, and digital navigation sync.
+      CLI tooling validates JSON (and may emit YAML views for convenience), exports GPX, and renders printable layouts. The next wave adds scrutineering automation, conversion pipelines, and digital navigation sync.
     cta:
       text: "Validation guidance"
       url: "/spec/#validation"

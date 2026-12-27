@@ -6,8 +6,8 @@ slug: "demo-roadbook"
 hero:
   lead: "A complete example roadbook that demonstrates meta blocks, stages, entries, and extensions. Use it as a template or test fixture: validate it against the published JSON Schema and adapt the structure for your event."
   ctas:
-    - text: "Download demo.orb.yaml"
-      url: "/demos/demo.orb.yaml"
+    - text: "Download demo.orb"
+      url: "/demos/demo.orb.json"
       style: "btn"
     - text: "View JSON Schema"
       url: "/schemas/orb.schema.json"
@@ -18,7 +18,7 @@ hero:
       - "Adventure profile (`profile: adventure`)."
       - "One main stage with optional branches."
       - "Extension blocks for analytics and rendering."
-      - "Published schema reference (`$id: https://openroadbook.com/schemas/orb.schema.json`)."
+      - "Published schema reference (`$id: https://openroadbook.com/schemas/1.0/orb.schema.json`)."
 ## Metadata
 
 The `meta` block declares format, version, units, and event-level details. Keep these fields accurate: tools use them for validation, unit interpretation, and rendering.
@@ -61,10 +61,10 @@ Use the published JSON Schema to check conformance before sharing. The schema is
 ```bash
 npx ajv validate \
   -s https://openroadbook.com/schemas/orb.schema.json \
-  -d demo.orb.yaml --spec=draft2020
+  -d demo.orb --spec=draft2020
 ```
 
-Substitute `demo.orb.yaml` with your own files to check conformance. Validation ensures headings stay within 0–359, distances are non-negative, and symbols point to known registry IDs.
+Substitute `demo.orb` with your own files to check conformance. Validation ensures headings stay within 0–359, distances are non-negative, and symbols point to known registry IDs.
 
 ### Schema coverage
 
@@ -77,7 +77,7 @@ Substitute `demo.orb.yaml` with your own files to check conformance. Validation 
 
 Copy the demo as a starting point when authoring new stages. Edit `meta` and `entries`, run schema validation, and publish the resulting file alongside any custom extensions or renderer settings.
 
-- [Download demo.orb.yaml](/demos/demo.orb.yaml)
+- [Download demo.orb.json](/demos/demo.orb.json)
 - [Fetch the schema](/schemas/orb.schema.json)
 - [Schema v1.0 snapshot](/schemas/1.0/orb.schema.json)
 - [Back to format overview](/format/)
