@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4HPG3G3WNC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4HPG3G3WNC');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenRoadBook</title>
+  <meta name="description" content="OpenRoadBook is an open format for roadbooks. It is being actively worked on and will be available shortly.">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --text: #1e1e1e; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1e1e1e; --text: #fff; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 45rem); place-content: center; padding: 2rem 1.25rem; background: var(--bg); color: var(--text); font: 1.125rem/1.6 Overpass, "Arial Narrow", Arial, sans-serif; }
+    main { min-width: 0; }
+    img { display: block; height: auto; }
+    .logo { width: 11rem; margin-bottom: 2rem; }
+    .artwork { width: 100%; border-radius: 0.5rem; margin-bottom: 2rem; }
+    h1 { margin: 0 0 0.75rem; font-size: 1.75rem; line-height: 1.25; }
+    p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <picture>
+      <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)">
+      <img class="logo" src="/logo.svg" alt="OpenRoadBook" width="176" height="85">
+    </picture>
+    <picture>
+      <source srcset="/coming-soon-dark-720.webp 720w, /coming-soon-dark-1440.webp 1440w" sizes="(min-width: 47.5rem) 45rem, calc(100vw - 2.5rem)" media="(prefers-color-scheme: dark)">
+      <img class="artwork" src="/coming-soon-light-720.webp" srcset="/coming-soon-light-720.webp 720w, /coming-soon-light-1440.webp 1440w" sizes="(min-width: 47.5rem) 45rem, calc(100vw - 2.5rem)" alt="A mountain road with a sign that reads: Opening soon, under construction" width="720" height="480">
+    </picture>
+    <h1>The open format for roadbooks</h1>
+    <p>We are actively working on OpenRoadBook. It will be available here shortly.</p>
+  </main>
+</body>
+</html>
