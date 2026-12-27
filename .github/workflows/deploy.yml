@@ -24,6 +24,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Checkout the specification
+        uses: actions/checkout@v4
+        with:
+          repository: OpenRoadBook/specification
+          ref: main
+          path: specification
+
+      - name: Build the specification page
+        run: |
+          sudo gem install --no-document asciidoctor -v 2.0.23
+          sh build.sh specification
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

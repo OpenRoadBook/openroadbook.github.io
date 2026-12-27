@@ -2,6 +2,8 @@
 
 The source of <https://openroadbook.com/>.
 
-OpenRoadBook is an open format for roadbooks. It is being actively worked on and will be available shortly.
+OpenRoadBook is an open format for roadbooks. It is being actively worked on, and the working draft of version 1.0 is available.
 
-The page is in `site/` and is published as it is on every push to `main`.
+The landing page is in `site/`. The page at `/spec/1.0/` is built from the [specification](https://github.com/OpenRoadBook/specification) by `build.sh`.
+
+Everything is published on every push to `main`. After a change to the specification, run the "Deploy to GitHub Pages" workflow again.
