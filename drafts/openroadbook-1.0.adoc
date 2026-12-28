@@ -1,0 +1,155 @@
+= OpenRoadBook 1.0
+:toc:
+:sectnums:
+:schema-dir: schemas
+
+[abstract]
+OpenRoadBook is an XML format for ordered roadbook instructions. An instruction applies at a cumulative distance or elapsed time. A printed roadbook can be followed with an odometer, a stopwatch and a compass. Coordinates are optional context.
+
+== Status and conventions
+
+Working draft for version 1.0.
+
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meanings defined by https://www.rfc-editor.org/info/bcp14[BCP 14] when they appear in capitals. Examples and notes are informative. The remaining text is normative.
+
+A writer creates or changes a roadbook. A reader opens a roadbook. Instruction order is document order.
+
+== First example
+
+[source,xml]
+----
+include::examples/roadbook/valid/minimal.orb[]
+----
+
+The rider takes the first instruction at the start. Distance is always in metres. Time is always elapsed from the same start.
+
+== File and namespace
+
+A roadbook MUST be a well-formed XML document with exactly one document element named `roadbook` in the namespace `https://openroadbook.com/ns/roadbook/1`. It MUST NOT contain a document type declaration. Writers MUST use UTF-8. A filename SHOULD end in `.orb`. This specification does not register a media type.
+
+Examples use the default namespace. Any namespace prefix MAY be used. Core attributes are unqualified.
+
+The root MUST have a `version` attribute. Version 1.0 writers MUST use `1.0`. A reader of this specification MUST accept `1.` followed by one or more ASCII decimal digits as a compatible version. Major versions use different namespaces. A minor version only adds optional information. A writer SHOULD state the lowest version defining all core information it uses.
+
+== Structure
+
+The root contains optional `metadata`, followed by one or more direct `instruction` children. Their order MUST NOT be changed by sorting on distance, time, heading or coordinates.
+
+Root and metadata children MUST occur in the order shown below. Instruction children MAY occur in any order. A question mark means zero or one occurrence. An asterisk means zero or more occurrences.
+
+[source,text]
+----
+roadbook
+  metadata?
+    name?
+    author?
+    provenance?
+  instruction+
+    at
+    name?
+    heading?
+    road?
+    location?
+    note?
+    tulip?
+    symbol*
+----
+
+`name`, `author`, `provenance` and `note` contain plain text, without child markup. `provenance` records an optional source or editing history as human-readable text. It creates no dependency on another resource. Names, author and provenance SHOULD be nonempty when present. Notes MAY contain line breaks.
+
+=== Progress reference
+
+Every instruction MUST contain exactly one `at` element. It has a `distance` attribute, an `elapsed` attribute, or both. At least one MUST supply a valid reference.
+
+`distance` is a non-negative whole number of metres from the roadbook start, written as one or more ASCII decimal digits. `elapsed` is a non-negative planned duration from that same start. It uses `PT`, followed by whole-number hours, minutes or seconds in that order. At least one component MUST occur. Examples are `PT0S`, `PT18M` and `PT1H30M5S`. Signs, fractions, days and calendar components are not permitted. Components need not be normalized, so `PT90M` equals `PT1H30M`.
+
+Present valid distances MUST NOT decrease in instruction order. Present valid elapsed times MUST NOT decrease either. Each comparison uses the preceding valid value for that reference, even if intervening instructions omit it. Equal references are permitted. A first reference need not be zero.
+
+Both references describe the same instruction point when both are present. They are plan values. They do not reset or adjust the traveller's instruments. A heading or location never replaces `at`.
+
+=== Heading
+
+`heading` contains decimal degrees clockwise from true north, from 0 inclusive to 360 exclusive. It gives the intended direction of travel on leaving the instruction point, after completing any manoeuvre. A reader MUST NOT interpret it as a magnetic bearing. An ordinary decimal representation is required, without an exponent, infinity or a not-a-number value.
+
+=== Road
+
+`road` has optional `current` and `next` attributes giving the road name or number before and after the instruction. At least one MUST contain non-whitespace text. Each supplied attribute MUST contain non-whitespace text.
+
+=== Location
+
+`location` has optional `name`, `lat` and `lon` attributes. It MUST provide a non-whitespace name, a coordinate pair, or both. A supplied name MUST contain non-whitespace text. Latitude and longitude MUST occur together. They are decimal degrees in WGS 84, with latitude from -90 to 90 inclusive and longitude from -180 to 180 inclusive. Ordinary decimal notation is required without exponents or non-finite values.
+
+A location describes context at the instruction. It MUST NOT establish a geographic navigation target or replace the progress reference. A reader MUST keep the roadbook usable when locations are absent or ignored.
+
+=== Tulip and symbols
+
+`tulip` supplies one schematic manoeuvre identifier in its required `symbol` attribute. Its optional plain text content gives a readable fallback. `symbol` supplies an additional identifier as plain text and MAY repeat. Identifiers are case-sensitive non-whitespace strings without internal whitespace. The vocabulary is shared by `tulip` and `symbol`.
+
+[cols="2,1,3",options="header"]
+|===
+| Identifier | Element | Readable fallback
+| `junction.turn_left` | `tulip` | Turn left at the junction
+| `junction.turn_right` | `tulip` | Turn right at the junction
+| `junction.straight` | `tulip` | Continue straight at the junction
+| `roundabout.exit_2` | `tulip` | Take the second exit at the roundabout
+| `control.checkpoint` | `symbol` | Checkpoint
+| `hazard.gravel` | `symbol` | Loose gravel
+| `hazard.cyclists` | `symbol` | Cyclists
+|===
+
+The element column identifies the intended use. A tulip expresses a manoeuvre. Additional symbols express controls, hazards or other information. Each identifier has a meaning independent of its drawing. Writers SHOULD provide enough plain text for the instruction to be understood without a symbol image. Readers MUST retain readable information when an image is unavailable. For a known identifier, the table supplies the fallback unless a non-whitespace tulip text is supplied. For an unknown identifier, a reader MUST use supplied tulip text or show the identifier as text. Unknown identifiers do not invalidate the roadbook. A reader MUST NOT silently discard an unknown identifier's information.
+
+== Complete and time-only examples
+
+[source,xml]
+----
+include::examples/roadbook/valid/complete.orb[]
+----
+
+[source,xml]
+----
+include::examples/roadbook/valid/time-only.orb[]
+----
+
+== Conformance and recovery
+
+A conforming roadbook meets all file requirements in this specification. A conforming writer MUST produce conforming roadbooks and SHOULD preserve unfamiliar information when editing an existing roadbook. A reader MUST accept every conforming roadbook within its stated resource limits.
+
+A reader MUST refuse a file as an OpenRoadBook 1.x roadbook if any of the following applies.
+
+* XML is malformed or contains a document type declaration.
+* The root name or namespace is incorrect, or its version is missing or incompatible.
+* Metadata repeats, no direct instruction exists, or known core children violate their parent, required order or cardinality.
+* An instruction has no `at`, repeats `at`, or has no valid progress reference.
+* Valid progress references decrease, including across omitted references.
+
+If one `at` attribute is invalid but the other supplies a valid reference, the reader MUST ignore the invalid attribute and SHOULD warn. Invalid optional values MUST be ignored and SHOULD produce a warning. A reader MUST still open the roadbook. An invalid heading is ignored. Invalid road attributes are ignored individually. Invalid location coordinates are ignored as a pair, retaining a valid name. Invalid optional tulips and symbols are ignored individually. Empty remaining optional elements carry no information. Invalid optional information MUST NOT be used to repair an invalid required progress reference.
+
+Unknown elements and attributes MUST be ignored without refusing the file. This includes additions from later minor versions. Ignoring an unknown element means ignoring its entire subtree. Known core elements in the wrong position are not unknown. Unknown information MUST NOT change the meaning of the understood instructions.
+
+=== Schema and semantic checks
+
+The companion link:{schema-dir}/roadbook-1.0.xsd[XML Schema 1.0 schema] checks the known 1.0 element vocabulary, root and metadata structure, individual lexical values and numeric bounds. It deliberately fixes `version` to `1.0`. Schema validation is a writer check and MUST NOT be used as the sole reader acceptance test.
+
+To allow flexible instruction child order, the schema uses a repeating choice. It does not enforce instruction child cardinality, that `at` has at least one reference, that references are nondecreasing, that road attributes supply information, or that location coordinates form a pair. Semantic validation MUST check these requirements. The schema also accepts empty optional text values. Invalid optional values and compatible later minor additions may fail this schema while remaining readable under the recovery rules.
+
+The example directories separate ordinary conforming files, readable files needing warnings, and files a reader must refuse. `valid/later-minor.orb` tests compatible-version reading and intentionally fails the 1.0 schema. Missing or repeated `at` and decreasing references exercise semantic failures that the schema cannot detect.
+
+== Extensions
+
+Only this specification defines names in its core namespace. Other writers MAY use elements and attributes from their own nonempty namespaces. Foreign elements MAY follow the core children of `roadbook` and `metadata`, MAY occur among instruction children, and MAY occur inside `at`, `road` and `location`. Foreign attributes MAY occur on any core element. Text elements MUST remain plain text.
+
+An extension MUST leave the roadbook usable by a reader that ignores it. The schema uses foreign-namespace wildcards without loading extension schemas. Readers MUST NOT fetch a namespace URI or schema location merely because it occurs in a file.
+
+[source,xml]
+----
+include::examples/roadbook/valid/foreign-extension.orb[]
+----
+
+== Security and privacy
+
+Readers MUST disable external entity resolution and MUST NOT load resources named by a roadbook without the user's consent. Readers SHOULD state and enforce resource limits. Names and notes are plain text and MUST NOT be executed or interpreted as markup. Writers SHOULD allow location context and provenance to be removed before sharing. A roadbook can be wrong or out of date and does not replace road signs, traffic rules or the traveller's judgement.
+
+== Licence
+
+This specification is available under the https://creativecommons.org/licenses/by/4.0/[Creative Commons Attribution 4.0 International] licence. Anyone may implement it in free or commercial software.

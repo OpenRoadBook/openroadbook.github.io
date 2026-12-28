@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gpx version="1.1" creator="Itinerary examples" xmlns="http://www.topografix.com/GPX/1/1" xmlns:orb="https://openroadbook.com/ns/itinerary/1">
+  <wpt lat="42.4" lon="2.3">
+    <extensions>
+      <orb:waypoint id="w1" />
+    </extensions>
+  </wpt>
+  <wpt lat="42.45" lon="2.35">
+    <extensions>
+      <orb:waypoint id="w2" />
+    </extensions>
+  </wpt>
+  <extensions>
+    <orb:itinerary version="1.0">
+      <orb:leg from="w1" to="w2"></orb:leg>
+    </orb:itinerary>
+  </extensions>
+</gpx>

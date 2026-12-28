@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:orb="https://openroadbook.com/ns/itinerary/1" targetNamespace="https://openroadbook.com/ns/itinerary/1" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Itinerary 1.0 extension vocabulary. GPX host placement, singleton details, references, calendar validity and geometry require semantic validation.</xs:documentation>
+  </xs:annotation>
+  <xs:simpleType name="IdentifierType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value=".*\S.*" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="VersionType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="1\.[0-9]+" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DistanceType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DurationType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="PT([0-9]+H([0-9]+M)?([0-9]+S)?|[0-9]+M([0-9]+S)?|[0-9]+S)" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ArrivalType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="([0-9]{4}-[0-9]{2}-[0-9]{2}T)?([01][0-9]|2[0-3]):[0-5][0-9]" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="TextType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:anyAttribute namespace="##other" processContents="lax" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="DistanceValueType">
+    <xs:simpleContent>
+      <xs:extension base="orb:DistanceType">
+        <xs:anyAttribute namespace="##other" processContents="lax" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="DurationValueType">
+    <xs:simpleContent>
+      <xs:extension base="orb:DurationType">
+        <xs:anyAttribute namespace="##other" processContents="lax" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:element name="name" type="orb:TextType" />
+  <xs:element name="road" type="orb:TextType" />
+  <xs:element name="distance" type="orb:DistanceValueType" />
+  <xs:element name="duration" type="orb:DurationValueType" />
+  <xs:element name="note" type="orb:TextType" />
+  <xs:element name="itinerary">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+        <xs:element ref="orb:leg" />
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element ref="orb:leg" />
+          <xs:any namespace="##other" processContents="lax" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attribute name="version" type="orb:VersionType" use="required" />
+      <xs:anyAttribute namespace="##other" processContents="lax" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="leg">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="orb:name" />
+        <xs:element ref="orb:road" />
+        <xs:element ref="orb:distance" />
+        <xs:element ref="orb:duration" />
+        <xs:element ref="orb:note" />
+        <xs:any namespace="##other" processContents="lax" />
+      </xs:choice>
+      <xs:attribute name="from" type="orb:IdentifierType" use="required" />
+      <xs:attribute name="to" type="orb:IdentifierType" use="required" />
+      <xs:attribute name="segment" type="orb:IdentifierType" />
+      <xs:anyAttribute namespace="##other" processContents="lax" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="waypoint">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+      </xs:sequence>
+      <xs:attribute name="id" type="orb:IdentifierType" />
+      <xs:attribute name="earliest" type="orb:ArrivalType" />
+      <xs:attribute name="latest" type="orb:ArrivalType" />
+      <xs:anyAttribute namespace="##other" processContents="lax" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="segment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+      </xs:sequence>
+      <xs:attribute name="id" type="orb:IdentifierType" use="required" />
+      <xs:anyAttribute namespace="##other" processContents="lax" />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

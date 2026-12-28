@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roadbook xmlns="https://openroadbook.com/ns/roadbook/1"
+          xmlns:club="https://example.org/roadbook-club"
+          version="1.0" club:reference="training-7">
+  <metadata>
+    <name club:language="en">Club training</name>
+    <club:review>Checked by the club organizer</club:review>
+  </metadata>
+  <instruction club:reference="start">
+    <at distance="0"><club:measurement>Surveyed</club:measurement></at>
+    <heading club:source="survey">90</heading>
+    <road next="Mill Road"><club:surface>Gravel</club:surface></road>
+    <location name="Square"><club:landmark>Fountain</club:landmark></location>
+    <note>Travel east from the fountain.</note>
+    <club:review>Checked on foot</club:review>
+  </instruction>
+  <club:contact>Ask the organizer for local information.</club:contact>
+</roadbook>

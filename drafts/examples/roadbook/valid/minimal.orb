@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roadbook xmlns="https://openroadbook.com/ns/roadbook/1" version="1.0">
+  <instruction>
+    <at distance="0"/>
+    <note>Leave the village heading north.</note>
+  </instruction>
+</roadbook>

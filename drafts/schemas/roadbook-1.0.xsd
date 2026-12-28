@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:orb="https://openroadbook.com/ns/roadbook/1"
+           targetNamespace="https://openroadbook.com/ns/roadbook/1"
+           elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:simpleType name="Distance">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Elapsed">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="PT([0-9]+H([0-9]+M)?([0-9]+S)?|[0-9]+M([0-9]+S)?|[0-9]+S)"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Heading">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxExclusive value="360"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Latitude">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-90"/>
+      <xs:maxInclusive value="90"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Longitude">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-180"/>
+      <xs:maxInclusive value="180"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Nonempty">
+    <xs:restriction base="xs:string">
+      <xs:pattern value=".*[^\s].*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SymbolId">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^\s]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Text">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:anyAttribute namespace="##other" processContents="skip"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="HeadingText">
+    <xs:simpleContent>
+      <xs:extension base="orb:Heading">
+        <xs:anyAttribute namespace="##other" processContents="skip"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="SymbolText">
+    <xs:simpleContent>
+      <xs:extension base="orb:SymbolId">
+        <xs:anyAttribute namespace="##other" processContents="skip"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="Tulip">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="symbol" type="orb:SymbolId" use="required"/>
+        <xs:anyAttribute namespace="##other" processContents="skip"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="At">
+    <xs:sequence>
+      <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="distance" type="orb:Distance"/>
+    <xs:attribute name="elapsed" type="orb:Elapsed"/>
+    <xs:anyAttribute namespace="##other" processContents="skip"/>
+  </xs:complexType>
+  <xs:complexType name="Road">
+    <xs:sequence>
+      <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="current" type="orb:Nonempty"/>
+    <xs:attribute name="next" type="orb:Nonempty"/>
+    <xs:anyAttribute namespace="##other" processContents="skip"/>
+  </xs:complexType>
+  <xs:complexType name="Location">
+    <xs:sequence>
+      <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="orb:Nonempty"/>
+    <xs:attribute name="lat" type="orb:Latitude"/>
+    <xs:attribute name="lon" type="orb:Longitude"/>
+    <xs:anyAttribute namespace="##other" processContents="skip"/>
+  </xs:complexType>
+  <xs:complexType name="Metadata">
+    <xs:sequence>
+      <xs:element name="name" type="orb:Text" minOccurs="0"/>
+      <xs:element name="author" type="orb:Text" minOccurs="0"/>
+      <xs:element name="provenance" type="orb:Text" minOccurs="0"/>
+      <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other" processContents="skip"/>
+  </xs:complexType>
+  <xs:complexType name="Instruction">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="at" type="orb:At"/>
+      <xs:element name="name" type="orb:Text"/>
+      <xs:element name="heading" type="orb:HeadingText"/>
+      <xs:element name="road" type="orb:Road"/>
+      <xs:element name="location" type="orb:Location"/>
+      <xs:element name="note" type="orb:Text"/>
+      <xs:element name="tulip" type="orb:Tulip"/>
+      <xs:element name="symbol" type="orb:SymbolText"/>
+      <xs:any namespace="##other" processContents="skip"/>
+    </xs:choice>
+    <xs:anyAttribute namespace="##other" processContents="skip"/>
+  </xs:complexType>
+  <xs:element name="roadbook">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="metadata" type="orb:Metadata" minOccurs="0"/>
+        <xs:element name="instruction" type="orb:Instruction" maxOccurs="unbounded"/>
+        <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/>
+      <xs:anyAttribute namespace="##other" processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

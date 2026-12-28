@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadbooks by example | OpenRoadBook</title>
+  <meta name="description" content="Learn how to read an .orb file with three illustrated XML examples covering distance, turns, hazards and elapsed time.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/syntax.css">
+  <link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="/" aria-label="OpenRoadBook home"><picture>
+        <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo.svg" alt="OpenRoadBook" width="160" height="77">
+      </picture></a>
+      <nav aria-label="Main">
+        <a href="/spec/1.0/">Specification</a>
+        <a aria-current="page" href="/examples/">Examples</a>
+        <a href="/#gpx">GPX Extension</a>
+        <a href="https://github.com/OpenRoadBook/specification">GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <svg class="terrain" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs>
+          <path id="terrain-line" d="M-50 650C-50 488 125 566 184 422S142 265 272 202S363 116 376 20S515 -78 659 -96S755 -269 951 -270L1080 -300"/>
+          <g id="band">
+            <use href="#terrain-line"/><use href="#terrain-line" x="11" y="6"/><use href="#terrain-line" x="22" y="12"/>
+            <use href="#terrain-line" x="33" y="18"/><use href="#terrain-line" x="44" y="24" stroke-width="1.8"/>
+          </g>
+          <g id="slope">
+            <use href="#band" x="-165" y="-90"/><use href="#band" x="-110" y="-60"/><use href="#band" x="-55" y="-30"/><use href="#band"/>
+          </g>
+        </defs>
+        <use href="#slope" x="-220" y="-120"/><use href="#slope"/>
+        <use href="#slope" x="220" y="120"/><use href="#slope" x="440" y="240"/>
+        <use href="#slope" x="660" y="360"/><use href="#slope" x="880" y="480"/>
+      </svg>
+      <div class="wrap opening">
+        <div class="version"><i></i> OpenRoadBook 1.0 <span>/</span> Working draft</div>
+        <h1>Roadbooks <em>by example</em><span>.</span></h1>
+        <p>See how printed directions translate into XML inside an <code>.orb</code> file.</p>
+        <div class="jump"><a href="#start">01 &nbsp; Start</a><a href="#turn">02 &nbsp; Turns</a><a href="#time">03 &nbsp; Timing</a></div>
+      </div>
+    </div>
+    <section class="wrap lesson" id="start">
+      <div>
+        <h2><span>01</span> A first instruction</h2>
+        <p>At the start of the ride, the trip meter reads zero. The rider heads north.</p>
+        <div class="paper">
+          <div class="row">
+            <div class="distance">0.00<small>km</small></div>
+            <svg viewBox="0 0 100 90" role="img" aria-label="North">
+              <path class="route" d="M50 78V18"/><circle cx="50" cy="77" r="7"/><path d="M50 3 38 25H62Z"/>
+              <text x="69" y="24" font-size="20" font-weight="bold">N</text>
+            </svg>
+            <div class="notes">Leave the village heading north.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sample">
+        <div class="file"><span>minimal.orb</span><a download href="/examples/roadbook/valid/minimal.orb" aria-label="Download minimal.orb"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Download</a></div>
+        <pre><code class="language-xml">{{minimal}}</code></pre>
+      </div>
+      <div class="explain">
+        <p>The <code>&lt;roadbook&gt;</code> element identifies the format through its namespace (<code>xmlns</code>) and version. Inside it, list one or more <code>&lt;instruction&gt;</code> elements in riding order.</p>
+        <p>Each instruction needs one <code>&lt;at&gt;</code> to say when to act. Here <code>distance="0"</code> means zero metres from the start. The <code>&lt;note&gt;</code> tells the rider what to do.</p>
+      </div>
+    </section>
+    <section class="wrap lesson" id="turn">
+      <div>
+        <h2><span>02</span> Turns and hazards</h2>
+        <p>At 12.50 km, turn left from Mill Road onto the D115. Watch for loose gravel and cyclists.</p>
+        <div class="paper"><div class="row">
+                <div class="distance">12.50<small>12.50</small></div>
+                <svg viewBox="0 0 100 90" aria-label="Left turn at a crossroads" role="img">
+                  <path class="road" d="M50 7V40H90"/><path class="route" d="M50 78V40H21"/>
+                  <path d="M7 40 29 28V52Z"/><circle cx="50" cy="77" r="7"/>
+                </svg>
+                <div class="notes"><b>Bridge junction</b>Turn left before the bridge.<br><span><mark>Loose gravel</mark> at the junction.</span></div>
+              </div>
+              <div class="row">
+                <div class="distance">12.80<small>0.30</small></div>
+                <svg viewBox="0 0 100 90" aria-label="Second exit at the roundabout" role="img">
+                  <path class="road" d="M9 45H32M68 45H91M50 27a18 18 0 0 0 0 36"/>
+                  <path class="route" d="M50 80V63A18 18 0 0 0 50 27V17"/>
+                  <circle cx="50" cy="80" r="7"/><path d="M50 1 39 21H61Z"/>
+                </svg>
+                <div class="notes"><b>Mill Lane</b>Take the second exit,<br>toward the mill.</div>
+              </div>
+              </div>
+      </div>
+      <div class="sample">
+        <div class="file"><span>complete.orb <small>Excerpt</small></span><a download href="/examples/roadbook/valid/complete.orb" aria-label="Download complete.orb"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Download</a></div>
+        <pre><code class="language-xml">{{turns}}</code></pre><details><summary>View all four instructions in complete.orb</summary><pre><code class="language-xml">{{complete}}</code></pre></details>
+      </div>
+      <div class="explain">
+        <p>The bridge is the second instruction in <b>Market square to the mill</b>. It’s 12,500 metres from the start, with a planned elapsed time of 18 minutes (<code>PT18M</code>).</p>
+        <p>The <code>&lt;tulip&gt;</code> identifies the manoeuvre. At the bridge it also supplies text for readers that cannot draw the turn. Each <code>&lt;symbol&gt;</code> adds a separate warning. The <code>&lt;heading&gt;</code> leaving the bridge is 90° clockwise from true north, or due east.</p>
+        <p>The bold numbers give the total distance in kilometres. The smaller number shows how far to ride from the previous instruction. At Mill Lane, 12.80 − 12.50 gives <b>0.30 km</b>, or 300 metres.</p>
+      </div>
+    </section>
+    <section class="wrap lesson" id="time">
+      <div>
+        <h2><span>03</span> Elapsed time</h2>
+        <p>In this compass exercise, a stopwatch tells the rider when to turn. Each <code>&lt;at&gt;</code> uses <code>elapsed</code> alone.</p>
+        <ol class="clock">
+          <li><time datetime="PT0S">00:00</time> Start the stopwatch. Head north.</li>
+          <li><time datetime="PT5M">05:00</time> Turn east.</li>
+          <li><time datetime="PT10M">10:00</time> Stop at the checkpoint.</li>
+        </ol>
+      </div>
+      <div class="sample">
+        <div class="file"><span>time-only.orb</span><a download href="/examples/roadbook/valid/time-only.orb" aria-label="Download time-only.orb"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Download</a></div>
+        <pre><code class="language-xml">{{time-only}}</code></pre>
+      </div>
+      <div class="explain">
+        <p>Keep the stopwatch running through the turn. <code>PT10M</code> means ten minutes from the start, so the final leg lasts five minutes.</p>
+        <p>The symbol <code>control.checkpoint</code> marks a control point. The <code>&lt;note&gt;</code> still tells the rider to stop even if the reader has no checkpoint icon.</p>
+      </div>
+    </section>
+    <section class="next">
+      <div class="wrap">
+        <h2>Check your own roadbook</h2>
+        <p>Save your file as UTF-8 with the <code>.orb</code> extension. Use the XML schema to check the structure, then check that distances and elapsed times never decrease as you read down the file.</p>
+        <div class="files"><a href="/spec/1.0/#_schema_and_semantic_checks">Read the validation rules <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a><a download href="/schemas/roadbook-1.0.xsd"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Download the XML schema</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/OpenRoadBook/specification/issues">Give feedback on GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+    <a href="https://creativecommons.org/licenses/by/4.0/">Specifications licensed under CC BY 4.0</a>
+  </footer>
+</body>
+</html>

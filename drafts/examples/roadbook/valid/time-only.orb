@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roadbook xmlns="https://openroadbook.com/ns/roadbook/1" version="1.0">
+  <metadata>
+    <name>Compass practice</name>
+  </metadata>
+  <instruction>
+    <at elapsed="PT0S"/>
+    <heading>0</heading>
+    <note>Start the stopwatch. Travel north.</note>
+  </instruction>
+  <instruction>
+    <at elapsed="PT5M"/>
+    <heading>90</heading>
+    <note>Turn east after five minutes from the start.</note>
+  </instruction>
+  <instruction>
+    <at elapsed="PT10M"/>
+    <note>Stop after ten minutes from the start.</note>
+    <symbol>control.checkpoint</symbol>
+  </instruction>
+</roadbook>

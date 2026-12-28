@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roadbook xmlns="https://openroadbook.com/ns/roadbook/1" version="1.0">
+  <metadata>
+    <name>Market square to the mill</name>
+    <author>OpenRoadBook contributors</author>
+    <provenance>Field notes checked during a reconnaissance visit.</provenance>
+  </metadata>
+  <instruction>
+    <at distance="0" elapsed="PT0S"/>
+    <name>Market square</name>
+    <heading>45</heading>
+    <road next="Mill Road"/>
+    <location name="Market square" lat="42.5" lon="1.5"/>
+    <note>Begin at the fountain. Follow Mill Road northeast.</note>
+    <symbol>hazard.cyclists</symbol>
+  </instruction>
+  <instruction>
+    <at distance="12500" elapsed="PT18M"/>
+    <name>Bridge junction</name>
+    <heading>90</heading>
+    <tulip symbol="junction.turn_left">Turn left before the bridge</tulip>
+    <road current="Mill Road" next="D115"/>
+    <location name="Stone bridge"/>
+    <symbol>hazard.gravel</symbol>
+    <symbol>hazard.cyclists</symbol>
+    <note>Turn left before the bridge. Loose gravel at the junction.</note>
+  </instruction>
+  <instruction>
+    <at distance="12800"/>
+    <heading>45</heading>
+    <road current="D115" next="Mill Lane"/>
+    <note>Take the second exit, toward the mill.</note>
+    <tulip symbol="roundabout.exit_2"/>
+  </instruction>
+  <instruction>
+    <at distance="14000" elapsed="PT22M30S"/>
+    <name>Mill checkpoint</name>
+    <location lat="42.55" lon="1.57"/>
+    <note>Stop beside the mill and report to the marshal.</note>
+    <symbol>control.checkpoint</symbol>
+  </instruction>
+</roadbook>

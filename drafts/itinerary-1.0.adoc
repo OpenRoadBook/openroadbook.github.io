@@ -1,0 +1,154 @@
+= OpenRoadBook Itinerary 1.0
+:toc:
+:sectnums:
+:schema-dir: schemas
+
+[abstract]
+Itinerary describes an ordered geographic journey in a GPX 1.1 file. It connects ordinary GPX waypoints with legs and optionally associates each leg with an ordinary GPX track segment. It is an independent format. A GPX application can display the waypoints, route and tracks without understanding the extension.
+
+== Status
+
+Working draft. Anything may change before version 1.0 is published.
+
+== Scope and conventions
+
+The format records the waypoints visited in travelling order, the legs between them, optional geometry, road names, planned distances and durations, notes and arrival limits. It does not prescribe a user interface or how software follows a traveller's progress.
+
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are interpreted as described in https://www.rfc-editor.org/info/bcp14[BCP 14] when they appear in capitals. Examples and notes are informative. Other text is normative unless stated otherwise.
+
+An itinerary is an ordered list of legs. A leg is travel from one waypoint to another. A waypoint is an ordinary GPX `wpt`. A visit is one occurrence of a waypoint in the journey. A segment is an ordinary GPX `trkseg` containing continuous geometry. A writer creates or changes files. A reader opens files.
+
+== First example
+
+[source,xml]
+----
+include::examples/itinerary/valid/minimal.gpx[]
+----
+
+The itinerary refers to the identifiers on two ordinary GPX waypoints. No geometry is required. The complete example adds leg details, arrival limits, a route and geometry.
+
+[source,xml]
+----
+include::examples/itinerary/valid/complete.gpx[]
+----
+
+== File and namespace
+
+A conforming file MUST be valid https://www.topografix.com/GPX/1/1/[GPX 1.1]. Its name SHOULD end in `.gpx`. Its media type is `application/gpx+xml`. A file MUST NOT contain a document type declaration.
+
+All elements defined here use the namespace `https://openroadbook.com/ns/itinerary/1`. This document uses the prefix `orb`. Files MAY use any prefix. Defined attributes are unqualified.
+
+A file contains an itinerary when its `gpx/extensions` contains exactly one direct `orb:itinerary` child. The container MUST have a `version` attribute. Version 1.0 writers MUST use `1.0`. A GPX file without this container is not an itinerary file. Its name is the GPX `metadata/name`, when present.
+
+== Itinerary and legs
+
+`orb:itinerary` MUST contain one or more direct `orb:leg` children in travelling order. There is no enclosing extension wrapper.
+
+[cols="2,1,4",options="header"]
+|===
+| Leg item | Required | Meaning
+| `from` | Yes | Identifier of the starting waypoint.
+| `to` | Yes | Identifier of the ending waypoint.
+| `segment` | No | Identifier of a GPX track segment containing the geometry to follow.
+| `orb:name` | No | Name of the leg.
+| `orb:road` | No | Road number or name, repeatable in travelling order.
+| `orb:distance` | No | Planned leg length in whole metres.
+| `orb:duration` | No | Planned travel time for the leg.
+| `orb:note` | No | Plain text information for the traveller, possibly on several lines.
+|===
+
+Leg children MAY appear in any order. Each defined child other than `orb:road` MUST occur at most once. `from` and `to` MUST resolve to identified waypoints in the same file. A present `segment` MUST resolve to an identified track segment in the same file. Identifiers are compared exactly and case-sensitively.
+
+A leg usually starts where the previous leg ends, but this is not required. Different endpoint identifiers represent a discontinuity even when their coordinates happen to be equal. Readers MUST preserve such discontinuities and MUST NOT invent a connecting leg. Legs MAY omit geometry. Several legs MAY use the same waypoint or segment. A leg MAY start and end at the same waypoint.
+
+`orb:distance` is a non-negative whole number written using one or more decimal digits, without a sign or unit. Zero is valid. `orb:duration` uses `PT` followed by one or more whole-number hours, minutes or seconds, in that order, with the suffixes `H`, `M` and `S`. Each component appears at most once. Examples are `PT45M`, `PT1H30M` and `PT0S`. Fractions, signs, days and bare `PT` are not allowed. These planned values do not change the traveller’s instruments.
+
+If a leg has geometry but no distance, a reader MAY calculate its distance from that segment. It MUST NOT count straight connections across gaps or untracked legs as supplied geometry.
+
+== Waypoints and arrivals
+
+A waypoint used by a leg MUST have exactly one direct `orb:waypoint` child in its `wpt/extensions`, with an `id` attribute. Other waypoints MAY have this marker. Each waypoint MUST have at most one marker. The marker has no defined child elements.
+
+[cols="2,1,4",options="header"]
+|===
+| Marker attribute | Required | Meaning
+| `id` | When referenced | Identifier of the waypoint.
+| `earliest` | No | Earliest permitted arrival, in local civil time at this waypoint.
+| `latest` | No | Latest permitted arrival, in local civil time at this waypoint.
+|===
+
+An arrival limit MUST use either `HH:MM` or `YYYY-MM-DDTHH:MM`, with two digits per clock field, a four-digit year from 0001 to 9999, and a valid Gregorian calendar date when present. Hours range from 00 to 23 and minutes from 00 to 59. Seconds, timezone suffixes and offsets are not allowed.
+
+A clock-only limit applies on whichever local date the visit occurs. A dated limit applies on that specified local date. A reader MUST NOT interpret either as UTC. Limits apply to every visit to the waypoint. GPX point timestamps do not supply arrival limits.
+
+When both limits use the same form, `earliest` MUST be no later than `latest`. Clock-only bounds do not express an overnight window. A reader encountering a reversed pair MUST ignore both limits and SHOULD warn. When forms differ, each limit applies independently and no order can be inferred without the visit date. An invalid single limit is ignored without discarding a valid other limit.
+
+Ordinary GPX `name` gives the displayed waypoint name and `desc` gives a plain text note. The GPX `type` MAY use `checkpoint`, `food`, `fuel`, `hazard`, `lodging`, `pass` or `viewpoint`. Values are case-sensitive. Readers MUST treat an absent or unknown type as a general waypoint. A hazard SHOULD be placed where it is encountered. Waypoints unused by legs belong to the file as a whole, and their order has no itinerary meaning.
+
+== Geometry and the default journey
+
+A segment used by a leg MUST have exactly one direct `orb:segment` child in its `trkseg/extensions`, with an `id` attribute. Every `trkseg` MUST have at most one such marker. The marker has no defined children. The extension follows the track points, as required by GPX 1.1.
+
+A referenced segment MUST have at least two track points. Its points MUST describe travel from the leg's start towards its end. Its first and last points SHOULD have the same coordinates as the leg's waypoints. A reader SHOULD warn about a visible endpoint mismatch and MUST NOT silently substitute a different reference. An endpoint mismatch alone does not invalidate the itinerary. If the endpoints appear reversed, a reader SHOULD warn and MUST preserve the supplied point order. It MUST NOT silently reverse the geometry. Readers MAY allow a positional tolerance and SHOULD state it.
+
+Writers SHOULD place the default journey's geometry in one ordinary GPX `trk`, with consecutive `trkseg` elements in travelling order. Each tracked leg SHOULD have its own segment marker. At a continuous boundary, the last point of one segment and the first point of the next SHOULD repeat the shared waypoint coordinates. This duplication keeps each leg's geometry independently usable. A repeated visit SHOULD have its own occurrence of the geometry in the track even if it retraces an earlier leg.
+
+The itinerary's leg order is authoritative. A reader MUST follow references in that order even if track storage order differs. Files MAY contain additional tracks and segments as context. A reader MUST NOT treat unreferenced geometry as additional itinerary legs.
+
+Writers MUST preserve gaps as separate GPX track segments. They MUST NOT create a connecting track point sequence across a discontinuity or an untracked leg. A track segment does not imply a straight connection to the next segment. An untracked leg remains part of the itinerary even though a generic GPX viewer cannot show its travelled line.
+
+Track points MAY carry planned or recorded GPX times. Writers SHOULD use UTC times with `Z`. Readers MAY use elapsed point times as planned pace, but MUST NOT interpret those times as arrival limits.
+
+== Optional standard route
+
+Writers SHOULD also provide one ordinary GPX `rte` containing the default journey's visits when a single route represents them faithfully. The route SHOULD start with the first leg's starting waypoint and append each leg's ending waypoint. Consecutive legs sharing an endpoint contribute that shared visit once. Later visits to the same waypoint MUST remain repeated route points. Route-point coordinates SHOULD match their waypoints. Writers SHOULD copy waypoint names to the route points so a route-only reader can identify each visit.
+
+When legs are discontinuous, a writer SHOULD omit this route to avoid implying travel across the gap. A writer MAY omit a route whenever a single GPX route would misrepresent the journey. An itinerary reader MUST use the legs and waypoint references as authoritative. It MUST NOT derive missing legs, identifiers or arrival limits from a route.
+
+== Identifiers and placement
+
+An identifier is a non-empty string containing at least one non-whitespace character. Leading and trailing whitespace is significant. Writers SHOULD use short ASCII tokens without whitespace. All present waypoint identifiers MUST be unique among waypoint markers in the file. All segment identifiers MUST be unique among segment markers in the file. The two sets are independent. Identifiers have no meaning outside the file and are not intended for display.
+
+Defined elements MUST appear only in their defined positions. `orb:leg` is a direct child of `orb:itinerary`. `orb:waypoint` is in a GPX waypoint's extensions. `orb:segment` is in a GPX track segment's extensions. Leg detail elements are direct children of `orb:leg`. A reader MUST reject misplaced known elements. Unknown extension elements do not create or replace known elements.
+
+== Conformance and recovery
+
+A conforming file meets all applicable MUST requirements. Writers MUST produce conforming files. Writers changing existing files SHOULD preserve content they do not understand.
+
+A reader MUST open every conforming file within its stated size limits. A reader MUST reject a file as an itinerary if it contains malformed XML or a document type declaration, fails GPX 1.1 structural requirements, has missing or invalid coordinates, repeats the itinerary container, has no legs, has a missing or unsupported major version, has a missing required identifier or reference, has any invalid identifier, has repeated identifiers or markers, has duplicate singleton leg details, contains misplaced known elements, or references a segment with fewer than two points. A present but empty or unresolved `segment` reference is an error rather than an absent optional value.
+
+Other errors in optional values affect only the value concerned. Readers MUST ignore those values, SHOULD warn, and MUST continue opening the itinerary. Invalid distance, duration and arrival limits therefore do not discard a leg or its geometry. A file requiring such recovery is not a conforming writer output.
+
+Readers MUST ignore unknown elements, attributes and namespaces and MUST NOT refuse a file merely because these occur. Unknown content MUST NOT change the interpretation of known content. Unknown subtrees are skipped as a unit. Known elements directly misplaced in understood structure remain errors. This rule allows later minor versions to add optional content.
+
+== Versions, extensions and schema
+
+A version consists of a major number, a dot and a minor number. A 1.0 reader MUST accept `1.` followed by one or more decimal digits, and read it using the 1.0 rules while ignoring unknown optional content. Writers SHOULD state the lowest version defining all content they use. A new major version uses a different namespace. A file in another namespace does not contain an itinerary that a 1.0 reader understands.
+
+Anyone MAY add elements and attributes from their own namespace inside extension elements and wherever GPX permits extensions. Such content MUST leave the itinerary usable when ignored. Only this specification defines names in `https://openroadbook.com/ns/itinerary/1`.
+
+The accompanying link:{schema-dir}/itinerary-1.0.xsd[XSD 1.0 schema] defines the extension vocabulary independently of the GPX schema. Validate the GPX envelope using the official GPX 1.1 schema and make this extension schema available to the validator, or validate the defined extension elements separately. GPX's lax extension wildcard alone does not ensure the extension has been checked.
+
+XSD 1.0 cannot express all these rules. Semantic validation MUST additionally check placement in the GPX hosts, singleton details, identifiers, references, arrival calendars and ordering, and referenced geometry. The schema deliberately permits detail order through a repeating choice. It does not make repeated singleton details valid.
+
+Schema validation checks writer conformance and may reject optional values that a reader must recover from. It may also reject same-namespace names added by later minor versions. A tolerant reader MUST apply the recovery and unknown-content rules rather than using a strict 1.0 schema rejection alone as its acceptance decision.
+
+== Examples and expected outcomes
+
+The `examples/itinerary/valid` directory contains conforming files, including untracked legs, continuous segments in one track, a geometry gap, discontinuous legs, repeated visits, later minor versions and foreign extensions. The `warnings` directory contains readable files with invalid optional values or advisory geometry mismatches. The `invalid` directory contains files readers must reject. The foreign-major-namespace example has no recognized itinerary and MUST NOT be presented as a recognized 1.x itinerary.
+
+[source,xml]
+----
+include::examples/itinerary/valid/multiple-legs-one-track.gpx[]
+----
+
+[source,xml]
+----
+include::examples/itinerary/valid/discontinuity.gpx[]
+----
+
+== Security, privacy and licence
+
+Readers MUST NOT resolve external entities or load referenced external resources without the user's consent. Readers SHOULD limit file size and explain refusals caused by that limit. Names and notes are plain text and MUST NOT be executed or interpreted as markup. Writers SHOULD offer to remove recorded point times before sharing. A file may be wrong or out of date and does not replace road signs, traffic rules or the traveller's judgement.
+
+This specification is available under the https://creativecommons.org/licenses/by/4.0/[Creative Commons Attribution 4.0 International] licence. Anyone may implement it in free or commercial software.

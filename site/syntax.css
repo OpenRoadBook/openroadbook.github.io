@@ -1,0 +1,19 @@
+code.language-xml, code.language-text {
+  --element: #065d99;
+  --attribute: #943d0d;
+  --value: #07704e;
+  color: #172f46;
+}
+code .tag { color: var(--element) }
+code .attr { color: var(--attribute) }
+code .value { color: var(--value) }
+@media screen and (prefers-color-scheme: dark) {
+  .sample code.language-xml {
+    --element: #80caff;
+    --attribute: #ffb586;
+    --value: #8de2c2;
+    color: #edf5ff;
+  }
+}
+.listingblock pre.highlight code { white-space: pre-wrap; overflow-wrap: anywhere }
+.listingblock pre.highlight code[data-lang]::before { display: none }

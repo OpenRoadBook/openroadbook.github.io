@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --tint: #f3f7fa;
+  --ink: #122638;
+  --sub: #465e70;
+  --line: #d7e1e9;
+  --blue: #166997;
+  --action: #12669a;
+  --contrast: #fff;
+  --red: #da493f;
+  --map: #c4d6e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1c28;
+    --tint: #112231;
+    --ink: #f1f6fc;
+    --sub: #b6c8d7;
+    --line: #293d4d;
+    --blue: #85c1ee;
+    --action: #8bc8f5;
+    --contrast: #0c2133;
+    --red: #ff8276;
+    --map: #2b495f;
+  }
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { color: var(--ink); background: var(--bg); font: 1rem/1.55 "Segoe UI",system-ui,sans-serif }
+.wrap { width: min(89%,73rem); margin: auto }
+a { display: inline-flex; align-items: center; gap: .45em; color: var(--blue); text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline; text-underline-offset: .25em }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px }
+.icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.bar, nav, .actions, .files, footer { display: flex; align-items: center; flex-wrap: wrap }
+.bar,footer { justify-content: space-between }
+.bar { padding: .95rem 0 }
+.bar img { display: block; width: 7.7rem; height: auto }
+nav { gap: clamp(1.25rem,3vw,2.7rem); font-size: .97rem }
+nav a, .actions a { color: var(--ink) }
+nav a:hover { color: var(--blue) }
+nav a:last-child { padding-left: 2rem; border-left: 1px solid var(--line); gap: .25rem }
+.hero, #gpx { background: var(--tint); border-block: 1px solid var(--line) }
+.hero { position: relative; overflow: hidden }
+.terrain { position: absolute; right: 0; width: 62%; height: 100%; color: var(--map); mask-image: linear-gradient(90deg, transparent, #000b 48%); pointer-events: none }
+.lead,.resources,.related { display: grid; align-items: center; gap: 5%; grid-template-columns: 1fr 1fr }
+.lead { position: relative; padding: clamp(4rem,6.6vw,6.1rem) 0 }
+.version { display: flex; align-items: center; gap: .7em; color: var(--sub); font: 600 clamp(.7rem,1vw,.825rem)/1.4 Consolas,monospace; text-transform: uppercase; letter-spacing: .095em }
+.version i { background: var(--red); width: .32em; height: 1.08em; transform: skew(-20deg); box-shadow: .49em 0 var(--red), .98em 0 var(--red); margin: 0 1.12em 0 .19em }
+.version span { color: var(--blue) }
+h1,h2,h3 { letter-spacing: -.04em; line-height: 1.13 }
+h1 { font-size: clamp(3rem,5.25vw,4.35rem); line-height: 1.04; letter-spacing: -.055em; margin: .28em 0 .34em; font-weight: 750 }
+em { color: var(--blue); font-style: normal }
+h1 span,.accent { color: var(--red) }
+p { color: var(--sub); text-wrap: pretty }
+.intro p { font-size: clamp(1.04rem,1.52vw,1.25rem); max-width: 29em }
+.actions { gap: 1.25rem clamp(1.15rem,2vw,2rem); margin-top: 2.15rem; font-size: clamp(.9rem,1.25vw,1.02rem) }
+.actions .button { padding: .87em 1.2em; gap: .85em; border-radius: .42rem; color: var(--contrast); background: var(--action); font-weight: 700 }
+.button:hover { filter: brightness(1.08); text-decoration: none; box-shadow: 0 3px 12px #0002 }
+.actions a:last-child .icon { color: var(--blue); width: 1.3em; height: 1.3em }
+figure { margin-inline: 3% 2%; transform: rotate(-3deg); container-type: inline-size; color: #141d25; position: relative }
+.sheet, figure::before { background: #fffef9; border-radius: .5cqw; box-shadow: 0 1.7cqw 4cqw #07132138,0 .4cqw .8cqw #07132124 }
+figure::before { content: ""; position: absolute; inset: .5% 0 -.5%; transform: rotate(5deg); background: #e2e4df }
+.sheet { position: relative; padding: 3cqw 3.2cqw 3.4cqw; font-family: Arial,sans-serif }
+.caption, .titles { text-transform: uppercase; font-weight: 700 }
+.caption { display: flex; justify-content: space-between; align-items: center; padding-bottom: 2cqw; font-size: 2.6cqw; letter-spacing: .06em }
+.caption span { font: bold 2.8cqw Consolas,monospace }
+.grid { border: .42cqw solid }
+.titles,.row { display: grid; grid-template-columns: 23% 24% 1fr; align-items: stretch }
+.titles { font-size: 2.1cqw; line-height: 1.9; letter-spacing: .06em; text-align: center; background: #e9ecea }
+.row { border-top: .35cqw solid; height: 18.6cqw }
+.titles span:nth-child(2),.row svg { border-inline: .33cqw solid }
+.distance, .notes { display: flex; flex-direction: column; justify-content: center }
+.distance { align-items: center; font: bold 5.85cqw/1 Consolas,monospace; letter-spacing: -.05em }
+.distance small { font-size: 3.65cqw; font-weight: 400; margin-top: 1.4cqw }
+.row svg { width: 100%; height: 100%; min-height: 0; padding: 1.1cqw; fill: currentColor }
+.road, .route { stroke: currentColor; stroke-width: 2.7; fill: none }
+.route { stroke-width: 7 }
+.notes { font-size: 3.13cqw; line-height: 1.24; padding-left: 2.3cqw }
+.notes b { font-size: 3.69cqw; margin-bottom: .6cqw; letter-spacing: -.02em }
+mark { background: linear-gradient(-2deg,transparent 11%,#ffe47c 12% 83%,transparent 84%); color: inherit; padding: 0 .17em; margin-left: -.17em }
+h2 { font-size: clamp(1.85rem,2.85vw,2.35rem) }
+.benefits,.resources { padding: clamp(2.8rem,4.1vw,4rem) 0 }
+.features { display: grid; grid-template-columns: repeat(4,1fr); gap: 3%; margin-top: 2.25rem }
+.features .icon { width: 2.4rem; height: 2.4rem; color: var(--blue); display: block }
+h3 { font-size: clamp(1.1rem,1.6vw,1.3rem); margin: 1rem 0 .6rem; letter-spacing: -.028em }
+.resources { border-top: 1px solid var(--line) }
+.resources p { margin: .85rem 0 1.4rem }
+.links { display: grid }
+.links a { color: var(--ink); padding: .9rem 0; justify-content: space-between }
+.links a+a { border-top: 1px solid var(--line) }
+.links span { display: inline-flex; align-items: center; gap: 1.3rem; color: var(--sub); font: .9rem Consolas,monospace }
+.links .icon { color: var(--blue); width: 1.25rem; height: 1.25rem }
+.related { grid-template-columns: 2fr 1fr; padding: 2.4rem 0 }
+.related h2 { font-size: 1.55rem }
+.related p { margin: .65rem 0 .95rem; max-width: 62ch }
+.files, footer { gap: .9rem 1.45rem; font-size: .93rem }
+.files a:not(:first-child),footer a { color: var(--sub); font-weight: 500 }
+.map { width: 100%; background: #e6f0ee; border-radius: .35rem }
+.labels { fill: #162b36; font: bold 18px "Segoe UI",sans-serif; paint-order: stroke; stroke: #e6f0ee; stroke-width: 5px }
+footer { padding: 1.8rem 0 }
+@media (max-width: 66rem) {
+  .features { grid-template-columns: repeat(2,1fr); gap: 2rem 6% }
+  .lead { gap: 2% }
+  .wrap { width: 92% }
+  .actions { gap: .85rem; font-size: .87rem }
+  .actions .button { padding-inline: .95em; gap: .55em }
+  .related { grid-template-columns: 1.6fr 1fr }
+}
+@media (max-width: 55rem) {
+  .wrap { width: min(89%,38rem) }
+  .lead,.resources,.related { grid-template-columns: 1fr; gap: 2rem }
+  .lead { padding: 3.25rem 0; gap: 3.5rem }
+  .terrain { width: 100%; bottom: 0; height: 58%; mask-image: linear-gradient(transparent,#000b 35%) }
+  h1 { font-size: clamp(2rem,11.25vw,3.8rem) }
+  .intro p { max-width: none }
+  nav { font-size: .89rem; gap: 1.25rem }
+  nav a:last-child { padding-left: 0; border: 0 }
+  .bar img { width: 6rem }
+  .map { max-width: 24rem }
+}
+@media (max-width: 39rem) {
+  .bar { position: relative; padding: .8rem 0; gap: .8rem }
+  nav { width: 100%; justify-content: space-between; gap: .35rem; font-size: clamp(.76rem,3.55vw,.94rem) }
+  nav a:last-child { position: absolute; right: 0; top: 1.6rem }
+  .lead { padding: 2.4rem 0 2.8rem; gap: 2.9rem }
+  figure { margin-inline: 1% }
+  .notes { font-size: 3.35cqw; padding-left: 1.8cqw }
+  .version { letter-spacing: .05em; font-size: clamp(.6rem,2.8vw,.74rem) }
+  .actions { margin-top: 1.5rem; gap: .8rem 1rem }
+  .actions .button { padding: .9em; gap: .42em }
+  .features { grid-template-columns: 1fr; margin-top: 1.8rem; gap: 1.55rem }
+  .features > div { position: relative; padding-left: 3rem }
+  .features .icon { position: absolute; left: 0; width: 2rem; height: 2rem }
+  h3 { margin-top: 0; margin-bottom: .35rem }
+  .files a:first-child { width: 100% }
+  .files { gap: .78rem 1rem; font-size: .87rem }
+}
+@media (max-width: 29.5rem) {
+  .actions { flex-direction: column; align-items: stretch; gap: 1rem; font-size: 1rem }
+  .actions a { justify-content: center }
+}

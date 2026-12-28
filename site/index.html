@@ -11,37 +11,176 @@
     gtag('config', 'G-4HPG3G3WNC');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenRoadBook</title>
-  <meta name="description" content="OpenRoadBook is an open format for roadbooks. It is being actively worked on, and the working draft of version 1.0 is available.">
+  <title>OpenRoadBook — An open format for roadbooks</title>
+  <meta name="description" content="Create and share traditional roadbooks with OpenRoadBook. Read the 1.0 working draft, download .orb examples and get the XML schema.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-  <style>
-    :root { color-scheme: light dark; --bg: #fff; --text: #1e1e1e; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #1e1e1e; --text: #fff; } }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 45rem); place-content: center; padding: 2rem 1.25rem; background: var(--bg); color: var(--text); font: 1.125rem/1.6 Overpass, "Arial Narrow", Arial, sans-serif; }
-    main { min-width: 0; }
-    img { display: block; height: auto; }
-    .logo { width: 11rem; margin-bottom: 2rem; }
-    .artwork { width: 100%; border-radius: 0.5rem; margin-bottom: 2rem; }
-    h1 { margin: 0 0 0.75rem; font-size: 1.75rem; line-height: 1.25; }
-    p { margin: 0; }
-    a { color: inherit; }
-  </style>
+  <link rel="stylesheet" href="/home.css">
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="/" aria-label="OpenRoadBook home"><picture>
+        <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo.svg" alt="OpenRoadBook" width="160" height="77">
+      </picture></a>
+      <nav aria-label="Main">
+        <a href="/spec/1.0/">Specification</a>
+        <a href="/examples/">Examples</a>
+        <a href="#gpx">GPX Extension</a>
+        <a href="https://github.com/OpenRoadBook/specification">GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      </nav>
+    </div>
+  </header>
   <main>
-    <picture>
-      <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)">
-      <img class="logo" src="/logo.svg" alt="OpenRoadBook" width="176" height="85">
-    </picture>
-    <picture>
-      <source srcset="/coming-soon-dark-720.webp 720w, /coming-soon-dark-1440.webp 1440w" sizes="(min-width: 47.5rem) 45rem, calc(100vw - 2.5rem)" media="(prefers-color-scheme: dark)">
-      <img class="artwork" src="/coming-soon-light-720.webp" srcset="/coming-soon-light-720.webp 720w, /coming-soon-light-1440.webp 1440w" sizes="(min-width: 47.5rem) 45rem, calc(100vw - 2.5rem)" alt="A mountain road with a sign that reads: Opening soon, under construction" width="720" height="480">
-    </picture>
-    <h1>The open format for roadbooks</h1>
-    <p>We are actively working on OpenRoadBook. You can read the <a href="/spec/1.0/">working draft of version 1.0</a>, and find its <a href="https://github.com/OpenRoadBook/specification">source and examples</a> on GitHub.</p>
+    <div class="hero">
+      <svg class="terrain" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs>
+          <path id="terrain-line" d="M-50 650C-50 488 125 566 184 422S142 265 272 202S363 116 376 20S515 -78 659 -96S755 -269 951 -270L1080 -300"/>
+          <g id="band">
+            <use href="#terrain-line"/><use href="#terrain-line" x="11" y="6"/><use href="#terrain-line" x="22" y="12"/>
+            <use href="#terrain-line" x="33" y="18"/><use href="#terrain-line" x="44" y="24" stroke-width="1.8"/>
+          </g>
+          <g id="slope">
+            <use href="#band" x="-165" y="-90"/><use href="#band" x="-110" y="-60"/><use href="#band" x="-55" y="-30"/><use href="#band"/>
+          </g>
+        </defs>
+        <use href="#slope" x="-220" y="-120"/><use href="#slope"/>
+        <use href="#slope" x="220" y="120"/><use href="#slope" x="440" y="240"/>
+        <use href="#slope" x="660" y="360"/><use href="#slope" x="880" y="480"/>
+      </svg>
+      <div class="wrap lead">
+        <div class="intro">
+          <div class="version"><i></i> OpenRoadBook 1.0 <span>/</span> Working draft</div>
+          <h1>An open format<br>for <em>roadbooks</em><span>.</span></h1>
+          <p>OpenRoadBook is an open XML format for creating and sharing traditional roadbooks. Navigate by distance, time and direction, with or without GPS.</p>
+          <div class="actions">
+            <a class="button" href="/spec/1.0/">Read the specification <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+            <a href="/examples/"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg> Explore examples</a>
+          </div>
+        </div>
+        <figure role="img" aria-label="Market square to the mill, showing total and partial distances in kilometres. At 12.50 turn left before the bridge on loose gravel. At 12.80 take the second exit toward the mill. At 14.00 stop at the checkpoint and report to the marshal.">
+          <div class="sheet">
+            <div class="caption">Market square to the mill <span>14.00 km</span></div>
+            <div class="grid">
+              <div class="titles"><span>Distance (km)</span><span>Direction</span><span>Notes</span></div>
+              <div class="row">
+                <div class="distance">12.50<small>12.50</small></div>
+                <svg viewBox="0 0 100 90" aria-label="Left turn at a crossroads" role="img">
+                  <path class="road" d="M50 7V40H90"/><path class="route" d="M50 78V40H21"/>
+                  <path d="M7 40 29 28V52Z"/><circle cx="50" cy="77" r="7"/>
+                </svg>
+                <div class="notes"><b>Bridge junction</b>Turn left before the bridge.<br><span><mark>Loose gravel</mark> at the junction.</span></div>
+              </div>
+              <div class="row">
+                <div class="distance">12.80<small>0.30</small></div>
+                <svg viewBox="0 0 100 90" aria-label="Second exit at the roundabout" role="img">
+                  <path class="road" d="M9 45H32M68 45H91M50 27a18 18 0 0 0 0 36"/>
+                  <path class="route" d="M50 80V63A18 18 0 0 0 50 27V17"/>
+                  <circle cx="50" cy="80" r="7"/><path d="M50 1 39 21H61Z"/>
+                </svg>
+                <div class="notes"><b>Mill Lane</b>Take the second exit,<br>toward the mill.</div>
+              </div>
+              <div class="row">
+                <div class="distance">14.00<small>1.20</small></div>
+                <svg viewBox="0 0 100 90" aria-label="Finish flag" role="img">
+                  <path class="route" d="M35 79V10"/>
+                  <path class="road" d="M35 10H80V46H35Z"/>
+                  <path id="squares" d="M35 10h9v9h-9zm18 0h9v9h-9zm18 0h9v9h-9zM44 19h9v9h-9zm18 0h9v9h-9z"/>
+                  <use href="#squares" y="18"/><circle cx="35" cy="78" r="7"/>
+                </svg>
+                <div class="notes"><b>Mill checkpoint</b>Stop beside the mill and<br>report to the marshal.</div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+    <section class="wrap benefits">
+      <h2>Why OpenRoadBook?</h2>
+      <div class="features">
+        <div>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 36 36"><path d="m11 10-8 8 8 8m14-16 8 8-8 8"/><path class="accent" d="m21 5-6 26"/></svg>
+          <h3>Open and interoperable</h3>
+          <p>Exchange <code>.orb</code> files between editors and readers using a public XML specification.</p>
+        </div>
+        <div>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 36 36"><path d="M18 3v12h14"/><path stroke-width="3" d="M18 30V15H5m5-5-5 5 5 5"/><circle class="accent" cx="18" cy="30" r="3" fill="currentColor"/></svg>
+          <h3>Traditional instructions</h3>
+          <p>Pair distances with tulip diagrams, headings, hazards and notes for each turn.</p>
+        </div>
+        <div>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="m10 26 5-11 6 6Z"/><path class="accent" d="m26 10-5 11-6-6Z" fill="currentColor"/></svg>
+          <h3>GPS optional</h3>
+          <p>Follow a route with a trip meter, stopwatch and compass. Add coordinates when useful.</p>
+        </div>
+        <div>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 36 36"><path d="M13 29H4V4h16v5M9 11h5m-5 5h3m-3 5h3"/><rect x="17" y="12" width="15" height="21" rx="2"/><path class="accent" d="M23 29h3"/></svg>
+          <h3>Paper and digital</h3>
+          <p>Use the same roadbook to print a paper roll or display instructions on a screen.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap resources" id="examples">
+      <div>
+        <h2>Specification and examples</h2>
+        <p>OpenRoadBook 1.0 · Working draft</p>
+        <a href="https://github.com/OpenRoadBook/specification">Contribute on GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      </div>
+      <div class="links">
+        <a href="/spec/1.0/">Read the specification <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        <a href="/examples/">Read the examples <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+        <a download href="/schemas/roadbook-1.0.xsd">XML schema <span>.xsd <svg aria-hidden="true" class="icon"><use href="#download"/></svg></span></a>
+        <a download href="/examples/roadbook/valid/minimal.orb">Minimal example <span>.orb <svg aria-hidden="true" class="icon"><use href="#download"/></svg></span></a>
+        <a download href="/examples/roadbook/valid/complete.orb">Full example <span>.orb <svg aria-hidden="true" class="icon"><use href="#download"/></svg></span></a>
+      </div>
+    </section>
+    <section id="gpx">
+      <div class="wrap related">
+        <div>
+          <h2>GPX Itinerary Extension</h2>
+          <p>This separate extension for GPX 1.1 connects waypoints into legs. Each leg can follow a track segment or leave the path open.</p>
+          <div class="files">
+            <a href="/itinerary/1.0/">Explore the extension <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+            <a download href="/examples/itinerary/valid/minimal.gpx">Minimal example</a>
+            <a download href="/examples/itinerary/valid/complete.gpx">Full example</a>
+            <a download href="/schemas/itinerary-1.0.xsd">XML schema</a>
+          </div>
+        </div>
+        <svg class="map" role="img" aria-label="Diagram of the Two passes itinerary. A single track connects Village, First pass and Second pass in two legs." viewBox="0 0 500 190">
+            <defs>
+              <path id="contour" d="M-45 82C60 61 94 118 160 91S199 -9 295 12S339 88 412 76S453 3 552 26"/>
+              <g id="ridge">
+                <use href="#contour"/><use href="#contour" y="9"/><use href="#contour" y="18"/>
+                <use href="#contour" y="27"/><use href="#contour" y="36"/><use href="#contour" y="45"/>
+              </g>
+            </defs>
+            <g stroke="#c3d6db" fill="none" stroke-width="1">
+              <use href="#ridge" y="-108"/><use href="#ridge" y="-54"/><use href="#ridge"/>
+              <use href="#ridge" y="54"/><use href="#ridge" y="108"/><use href="#ridge" y="162"/>
+            </g>
+            <path d="M52 142L115 139Q128 139 121 132L97 109Q93 100 107 102L169 108Q184 109 173 98L158 83Q150 72 171 76L240 93C263 98 273 120 305 116S335 96 320 87L296 77Q282 68 300 65L351 62C372 62 378 78 402 75S437 56 446 39" fill="none" stroke="#226b9b" stroke-width="5" stroke-linecap="round"/>
+            <g stroke="#162b36" stroke-width="3" fill="white">
+              <circle cx="52" cy="142" r="7"/><circle cx="240" cy="93" r="7"/>
+              <circle cx="446" cy="39" r="8" fill="#ef5a4d"/>
+            </g>
+            <g class="labels">
+              <text x="25" y="173">Village</text><text x="195" y="68">First pass</text>
+              <text x="315" y="35">Second pass</text>
+            </g>
+          </svg>
+      </div>
+    </section>
   </main>
+  <footer class="wrap">
+    <a href="https://github.com/OpenRoadBook/specification/issues">Give feedback on GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+    <a href="https://creativecommons.org/licenses/by/4.0/">Specifications licensed under CC BY 4.0</a>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:orb="https://openroadbook.com/ns/itinerary/1" version="1.1" creator="Itinerary examples">
+  <metadata>
+    <name>Two passes</name>
+  </metadata>
+  <wpt lat="42.4" lon="2.3">
+    <name>Village</name>
+    <desc>Fuel from 06:00.</desc>
+    <type>fuel</type>
+    <extensions>
+      <orb:waypoint id="w1"/>
+    </extensions>
+  </wpt>
+  <wpt lat="42.45" lon="2.35">
+    <name>First pass</name>
+    <type>checkpoint</type>
+    <extensions>
+      <orb:waypoint id="w2" latest="14:00"/>
+    </extensions>
+  </wpt>
+  <wpt lat="42.5" lon="2.4">
+    <name>Second pass</name>
+    <type>pass</type>
+    <extensions>
+      <orb:waypoint id="w3" earliest="2026-04-25T09:00" latest="2026-04-25T18:30"/>
+    </extensions>
+  </wpt>
+  <wpt lat="42.43" lon="2.36">
+    <name>Lookout</name>
+    <type>viewpoint</type>
+  </wpt>
+  <rte>
+    <name>Journey visits</name>
+    <rtept lat="42.4" lon="2.3">
+      <name>Village</name>
+      <desc>Fuel from 06:00.</desc>
+      <type>fuel</type>
+    </rtept>
+    <rtept lat="42.45" lon="2.35">
+      <name>First pass</name>
+      <type>checkpoint</type>
+    </rtept>
+    <rtept lat="42.5" lon="2.4">
+      <name>Second pass</name>
+      <type>pass</type>
+    </rtept>
+  </rte>
+  <trk>
+    <name>Default journey</name>
+    <trkseg>
+      <trkpt lat="42.4" lon="2.3">
+        <time>2026-04-25T06:00:00Z</time>
+      </trkpt>
+      <trkpt lat="42.43" lon="2.32">
+        <time>2026-04-25T06:07:00Z</time>
+      </trkpt>
+      <trkpt lat="42.45" lon="2.35">
+        <time>2026-04-25T06:12:00Z</time>
+      </trkpt>
+      <extensions>
+        <orb:segment id="s1"/>
+      </extensions>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="42.45" lon="2.35">
+        <time>2026-04-25T06:12:00Z</time>
+      </trkpt>
+      <trkpt lat="42.47" lon="2.38">
+        <time>2026-04-25T06:19:00Z</time>
+      </trkpt>
+      <trkpt lat="42.5" lon="2.4">
+        <time>2026-04-25T06:26:00Z</time>
+      </trkpt>
+      <extensions>
+        <orb:segment id="s2"/>
+      </extensions>
+    </trkseg>
+  </trk>
+  <extensions>
+    <orb:itinerary version="1.0">
+      <orb:leg from="w1" to="w2" segment="s1">
+        <orb:name>Morning</orb:name>
+        <orb:road>D115</orb:road>
+        <orb:road>D44</orb:road>
+        <orb:distance>7100</orb:distance>
+        <orb:duration>PT12M</orb:duration>
+        <orb:note>Left at the bridge.</orb:note>
+      </orb:leg>
+      <orb:leg from="w2" to="w3" segment="s2"/>
+    </orb:itinerary>
+  </extensions>
+</gpx>

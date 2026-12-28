@@ -6,12 +6,26 @@
 
   gtag('config', 'G-4HPG3G3WNC');
 </script>
-<meta name="description" content="The working draft of OpenRoadBook 1.0, an open format for roadbooks based on GPX.">
+<meta name="description" content="Independent version 1.0 working drafts for traditional OpenRoadBook documents and geographic Itinerary GPX extensions.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <style>
-  .site-nav { max-width: 62.5em; margin: 0 auto; padding: 1.25em 0.9375em 0; }
-  .site-nav a { margin-right: 1.5em; }
+  body, h1, h2, h3, #toctitle, #toc ul { font-family: Overpass, "Segoe UI", sans-serif; }
+  #header h1, h2, h3, #toctitle { color: #172936; font-weight: 650; letter-spacing: -.025em; }
+  #toc a, a, a:visited { color: #175f8a; text-underline-offset: .2em; }
+  .site-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center;
+    max-width: 62.5em; margin: 0 auto; padding: 1.25em 1em; border-bottom: 1px solid #cdd7db; }
+  .site-nav a { font-weight: 600; white-space: nowrap; text-decoration: none; }
+  .site-nav a:hover { text-decoration: underline; }
+  .site-nav a:first-child { margin-right: auto; color: #172936; }
+  .quoteblock.abstract blockquote, .quoteblock.abstract blockquote p { text-align: left; }
+  #content p { overflow-wrap: anywhere; }
+  @media (max-width: 40rem) {
+    .site-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .site-nav a { font-size: .925rem; }
+  }
+  @media print { .site-nav { display: none; } }
   table.tableblock { display: block; overflow-x: auto; }
 </style>
+<link rel="stylesheet" href="/syntax.css">
