@@ -34,6 +34,9 @@ def listing(match):
 for draft in ("spec", "itinerary"):
     page = site / draft / "1.0/index.html"
     text = page.read_text(encoding="utf-8")
+    # Namespace identifiers are XML values, not downloadable pages.
+    text = re.sub(r'<a href="(https://openroadbook.com/ns/(?:roadbook|itinerary)/1)" class="bare">\1</a>',
+                  r'\1', text)
     text = re.sub(r'(<code class="language-(xml|text)" data-lang="\w+">)(.*?)</code>',
                   listing, text, flags=re.S)
     page.write_text(text, encoding="utf-8")

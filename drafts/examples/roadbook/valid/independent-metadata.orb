@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roadbook xmlns="https://openroadbook.com/ns/roadbook/1" version="1.0">
+  <metadata>
+    <source>Fictional practice route.</source>
+    <license>CC BY 4.0</license>
+  </metadata>
+  <instruction><at distance="0"/></instruction>
+</roadbook>

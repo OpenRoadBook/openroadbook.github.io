@@ -16,6 +16,6 @@
   <instruction>
     <at elapsed="PT10M"/>
     <note>Stop after ten minutes from the start.</note>
-    <symbol>control.checkpoint</symbol>
+    <symbol ref="control.checkpoint"/>
   </instruction>
 </roadbook>

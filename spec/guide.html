@@ -109,7 +109,10 @@
       </div>
       <div class="explain">
         <p>The bridge is the second instruction in <b>Market square to the mill</b>. It’s 12,500 metres from the start, with a planned elapsed time of 18 minutes (<code>PT18M</code>).</p>
-        <p>The <code>&lt;tulip&gt;</code> identifies the manoeuvre. At the bridge it also supplies text for readers that cannot draw the turn. Each <code>&lt;symbol&gt;</code> adds a separate warning. The <code>&lt;heading&gt;</code> leaving the bridge is 90° clockwise from true north, or due east.</p>
+        <p>The <code>&lt;tulip&gt;</code> shows the manoeuvre. Its <code>ref</code> names a left turn, the embedded SVG draws it and the text describes it. Each <code>&lt;symbol&gt;</code> adds a separate warning, here for gravel and cyclists. The departure heading is 90°, due east.</p>
+        <p>With <code>format="markdown"</code>, the two pairs of asterisks emphasise <strong>Turn left</strong>. Plain text is the default. Notes can also contain italics, lists and line breaks.</p>
+        <p>An <code>&lt;image&gt;</code> can illustrate a tulip or stand on its own. Embed a static SVG or a base64-encoded PNG or JPEG and supply a text alternative. <a href="/examples/roadbook/valid/raster-images.orb" download>Download the raster example</a>.</p>
+        <p>Expand the complete file to see its metadata. <code>source</code> records where the route came from, <code>attribution</code> credits the contributors and <code>license</code> states the terms of use. Each field is optional. <a href="/examples/roadbook/valid/independent-metadata.orb" download>See a route without a credit line</a>.</p>
         <p>The bold numbers give the total distance in kilometres. The smaller number shows how far to ride from the previous instruction. At Mill Lane, 12.80 − 12.50 gives <b>0.30 km</b>, or 300 metres.</p>
       </div>
     </section>
@@ -129,7 +132,7 @@
       </div>
       <div class="explain">
         <p>Keep the stopwatch running through the turn. <code>PT10M</code> means ten minutes from the start, so the final leg lasts five minutes.</p>
-        <p>The symbol <code>control.checkpoint</code> marks a control point. The <code>&lt;note&gt;</code> still tells the rider to stop even if the reader has no checkpoint icon.</p>
+        <p>The symbol’s <code>ref</code> value <code>control.checkpoint</code> marks a control point. The <code>&lt;note&gt;</code> still tells the rider to stop even if the reader has no checkpoint icon.</p>
       </div>
     </section>
     <section class="next">

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roadbook xmlns="https://openroadbook.com/ns/roadbook/1" version="1.0">
+  <instruction>
+    <at distance="0"/>
+    <note>Pass the shelter on your right.</note>
+    <image type="image/png" alt="Roofed shelter beside the road">
+      iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAIAAAAUMWhjAAAAb0lEQVR42mN88+wGAy0BEwON
+      wagF1LfA2y+chhZATCfJDkYikylWQ7duWkkdH+ByMjFeIeADIkMDj1eYqBKfeFRi9wGpSQWP
+      V5ioaDpWvTjjoKe2gFTTS5onDEBOZiHPgcT7b7Q0HbWAcsA45FsVAOCOJ5m7WAsCAAAAAElF
+      TkSuQmCC
+    </image>
+    <image type="image/jpeg" alt="Roofed shelter in the JPEG illustration">
+      /9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRof
+      Hh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwh
+      MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAAR
+      CAAYACADASIAAhEBAxEB/8QAGgAAAgIDAAAAAAAAAAAAAAAAAAcFCAIEBv/EACYQAAEDBAIC
+      AQUBAAAAAAAAAAECBBEAAwUhBhITMRQVIiNBYVH/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQP/
+      xAAZEQEBAQEBAQAAAAAAAAAAAAABEQBBITH/2gAMAwEAAhEDEQA/AHNWpksoxxDNTvIOrTaw
+      mfuuKiTBMAeyYB0NmKzfl4GN76eiwp31/EHCim3P+qIBMD3A9+pHuq/5VHIuV5TyOb/ybylK
+      Npvb7lNsRsIRBgQkf0xJk7rDzu0i/M9cHyDG8iYpdY5ym4OoK7RI8lomdLT+jo/wxqRupOq3
+      tMfnePZLytnC2Ly3HYSpCo0qFAjYMAwdGn5x51knuEbuspbaIcXUi4PiqUUFCgCNKEgwYIk+
+      pncBTmR7pSlvxbi2ZxvI2jt2z8di337K8qDEoUBoGfZFFFRLqMxyni2ZyXI3btoz8li506q8
+      qBMISDomfYNd5ibFxthmLe8nrdtN7aFpmYISARqiigRuLSb/2Q==
+    </image>
+  </instruction>
+</roadbook>

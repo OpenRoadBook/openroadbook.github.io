@@ -84,7 +84,7 @@
         <orb:road>D44</orb:road>
         <orb:distance>7100</orb:distance>
         <orb:duration>PT12M</orb:duration>
-        <orb:note>Left at the bridge.</orb:note>
+        <orb:note format="markdown">**Turn left** at the bridge.</orb:note>
       </orb:leg>
       <orb:leg from="w2" to="w3" segment="s2"/>
     </orb:itinerary>

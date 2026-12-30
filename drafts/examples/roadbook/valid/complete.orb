@@ -3,7 +3,9 @@
   <metadata>
     <name>Market square to the mill</name>
     <author>OpenRoadBook contributors</author>
-    <provenance>Field notes checked during a reconnaissance visit.</provenance>
+    <source>Fictional route for this specification.</source>
+    <attribution>Route and drawings by OpenRoadBook contributors.</attribution>
+    <license>CC BY 4.0</license>
   </metadata>
   <instruction>
     <at distance="0" elapsed="PT0S"/>
@@ -11,32 +13,40 @@
     <heading>45</heading>
     <road next="Mill Road"/>
     <location name="Market square" lat="42.5" lon="1.5"/>
-    <note>Begin at the fountain. Follow Mill Road northeast.</note>
-    <symbol>hazard.cyclists</symbol>
+    <note format="plain">Begin at the fountain. Follow Mill Road northeast.</note>
+    <symbol ref="hazard.cyclists">Watch for cyclists</symbol>
   </instruction>
   <instruction>
     <at distance="12500" elapsed="PT18M"/>
     <name>Bridge junction</name>
     <heading>90</heading>
-    <tulip symbol="junction.turn_left">Turn left before the bridge</tulip>
+    <tulip ref="junction.turn_left">Turn left before the bridge
+      <image type="image/svg+xml" alt="Arrow turning left from the approach">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <circle cx="36" cy="52" r="4" fill="#222"/>
+          <path d="M 36 52 V 20 H 12 M 22 10 L 12 20 L 22 30"
+                fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </image>
+    </tulip>
     <road current="Mill Road" next="D115"/>
     <location name="Stone bridge"/>
-    <symbol>hazard.gravel</symbol>
-    <symbol>hazard.cyclists</symbol>
-    <note>Turn left before the bridge. Loose gravel at the junction.</note>
+    <symbol ref="hazard.gravel"/>
+    <symbol ref="hazard.cyclists"/>
+    <note format="markdown">**Turn left** before the bridge. Loose gravel at the junction.</note>
   </instruction>
   <instruction>
     <at distance="12800"/>
     <heading>45</heading>
     <road current="D115" next="Mill Lane"/>
     <note>Take the second exit, toward the mill.</note>
-    <tulip symbol="roundabout.exit_2"/>
+    <tulip ref="roundabout.exit_2"/>
   </instruction>
   <instruction>
     <at distance="14000" elapsed="PT22M30S"/>
     <name>Mill checkpoint</name>
     <location lat="42.55" lon="1.57"/>
     <note>Stop beside the mill and report to the marshal.</note>
-    <symbol>control.checkpoint</symbol>
+    <symbol ref="control.checkpoint"/>
   </instruction>
 </roadbook>

@@ -3,6 +3,9 @@
            xmlns:orb="https://openroadbook.com/ns/roadbook/1"
            targetNamespace="https://openroadbook.com/ns/roadbook/1"
            elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:annotation>
+    <xs:documentation>Roadbook 1.0 vocabulary. Instruction cardinality, media type and image payload agreement, the safe SVG subset, and other rules described in the specification require semantic validation.</xs:documentation>
+  </xs:annotation>
   <xs:simpleType name="Distance">
     <xs:restriction base="xs:string">
       <xs:pattern value="[0-9]+"/>
@@ -55,20 +58,54 @@
       </xs:extension>
     </xs:simpleContent>
   </xs:complexType>
-  <xs:complexType name="SymbolText">
+  <xs:simpleType name="NoteFormat">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="plain"/>
+      <xs:enumeration value="markdown"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ImageType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="image/png"/>
+      <xs:enumeration value="image/jpeg"/>
+      <xs:enumeration value="image/svg+xml"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ImageAlt">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Note">
     <xs:simpleContent>
-      <xs:extension base="orb:SymbolId">
+      <xs:extension base="xs:string">
+        <xs:attribute name="format" type="orb:NoteFormat" default="plain"/>
         <xs:anyAttribute namespace="##other" processContents="skip"/>
       </xs:extension>
     </xs:simpleContent>
   </xs:complexType>
-  <xs:complexType name="Tulip">
+  <xs:complexType name="Symbol">
     <xs:simpleContent>
       <xs:extension base="xs:string">
-        <xs:attribute name="symbol" type="orb:SymbolId" use="required"/>
+        <xs:attribute name="ref" type="orb:SymbolId" use="required"/>
         <xs:anyAttribute namespace="##other" processContents="skip"/>
       </xs:extension>
     </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="Tulip" mixed="true">
+    <xs:sequence>
+      <xs:element name="image" type="orb:Image" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="ref" type="orb:SymbolId" use="required"/>
+    <xs:anyAttribute namespace="##other" processContents="skip"/>
+  </xs:complexType>
+  <xs:complexType name="Image" mixed="true">
+    <xs:sequence>
+      <xs:any namespace="http://www.w3.org/2000/svg" processContents="skip" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="type" type="orb:ImageType" use="required"/>
+    <xs:attribute name="alt" type="orb:ImageAlt" use="required"/>
+    <xs:anyAttribute namespace="##other" processContents="skip"/>
   </xs:complexType>
   <xs:complexType name="At">
     <xs:sequence>
@@ -99,7 +136,9 @@
     <xs:sequence>
       <xs:element name="name" type="orb:Text" minOccurs="0"/>
       <xs:element name="author" type="orb:Text" minOccurs="0"/>
-      <xs:element name="provenance" type="orb:Text" minOccurs="0"/>
+      <xs:element name="source" type="orb:Text" minOccurs="0"/>
+      <xs:element name="attribution" type="orb:Text" minOccurs="0"/>
+      <xs:element name="license" type="orb:Text" minOccurs="0"/>
       <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
     <xs:anyAttribute namespace="##other" processContents="skip"/>
@@ -111,9 +150,10 @@
       <xs:element name="heading" type="orb:HeadingText"/>
       <xs:element name="road" type="orb:Road"/>
       <xs:element name="location" type="orb:Location"/>
-      <xs:element name="note" type="orb:Text"/>
+      <xs:element name="note" type="orb:Note"/>
       <xs:element name="tulip" type="orb:Tulip"/>
-      <xs:element name="symbol" type="orb:SymbolText"/>
+      <xs:element name="symbol" type="orb:Symbol"/>
+      <xs:element name="image" type="orb:Image"/>
       <xs:any namespace="##other" processContents="skip"/>
     </xs:choice>
     <xs:anyAttribute namespace="##other" processContents="skip"/>

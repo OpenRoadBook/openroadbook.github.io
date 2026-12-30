@@ -53,7 +53,22 @@
   <xs:element name="road" type="orb:TextType" />
   <xs:element name="distance" type="orb:DistanceValueType" />
   <xs:element name="duration" type="orb:DurationValueType" />
-  <xs:element name="note" type="orb:TextType" />
+  <xs:simpleType name="NoteFormat">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="plain" />
+      <xs:enumeration value="markdown" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="note">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+          <xs:attribute name="format" type="orb:NoteFormat" default="plain" />
+          <xs:anyAttribute namespace="##other" processContents="lax" />
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="itinerary">
     <xs:complexType>
       <xs:sequence>

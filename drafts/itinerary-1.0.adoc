@@ -54,8 +54,14 @@ A file contains an itinerary when its `gpx/extensions` contains exactly one dire
 | `orb:road` | No | Road number or name, repeatable in travelling order.
 | `orb:distance` | No | Planned leg length in whole metres.
 | `orb:duration` | No | Planned travel time for the leg.
-| `orb:note` | No | Plain text information for the traveller, possibly on several lines.
+| `orb:note` | No | A plain or Markdown note for the traveller.
 |===
+
+The optional `format` attribute accepts `plain` (the default) and `markdown`. Both contain XML character data only. Writers MUST escape XML special characters or use CDATA. Readers MUST preserve line breaks. If a note contains child markup, readers MUST ignore that note and SHOULD warn. The structural rules for misplaced core elements still apply. They MUST display an unrecognised format as plain text and SHOULD warn.
+
+The Markdown profile uses the following subset of https://spec.commonmark.org/0.31.2/[CommonMark] conventions. Paired double asterisks mark strong emphasis and paired single asterisks mark emphasis within a line. Markers MUST enclose nonempty text without leading or trailing whitespace. Spans do not nest. At the start of a line, a hyphen, plus sign or asterisk followed by a space introduces a bullet. One to nine decimal digits and a full stop followed by a space introduce a numbered item. Keep the supplied numbers. Blank lines separate paragraphs. Readers MAY display the source text when styling is unavailable. Unsupported syntax has no special meaning. Readers MUST NOT interpret HTML, execute code, follow links or load resources from notes.
+
+These rules apply only to `orb:note`. Ordinary GPX descriptions remain plain text.
 
 Leg children MAY appear in any order. Each defined child other than `orb:road` MUST occur at most once. `from` and `to` MUST resolve to identified waypoints in the same file. A present `segment` MUST resolve to an identified track segment in the same file. Identifiers are compared exactly and case-sensitively.
 
@@ -149,6 +155,6 @@ include::examples/itinerary/valid/discontinuity.gpx[]
 
 == Security, privacy and licence
 
-Readers MUST NOT resolve external entities or load referenced external resources without the user's consent. Readers SHOULD limit file size and explain refusals caused by that limit. Names and notes are plain text and MUST NOT be executed or interpreted as markup. Writers SHOULD offer to remove recorded point times before sharing. A file may be wrong or out of date and does not replace road signs, traffic rules or the traveller's judgement.
+Readers MUST NOT resolve external entities or load referenced external resources without the user's consent. Readers SHOULD limit file size and explain refusals caused by that limit. Names are plain text. Only the formatting defined for itinerary notes is allowed. Writers SHOULD offer to remove recorded point times before sharing. A file may be wrong or out of date and does not replace road signs, traffic rules or the traveller's judgement.
 
 This specification is available under the https://creativecommons.org/licenses/by/4.0/[Creative Commons Attribution 4.0 International] licence. Anyone may implement it in free or commercial software.
